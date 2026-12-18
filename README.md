@@ -7,7 +7,8 @@ The project implements:
 - `GET`, `POST`, `PUT`, and `DELETE` operations for books.
 - `GET` and `POST` operations for members.
 - Loan creation and return operations.
-- DataAnnotations validation.
+- DataAnnotations validation, including rejection of blank book titles/authors and member names.
+- Book title and member name length limits, 13-digit ISBN validation, and loan limits.
 - RFC 9457-style problem details for failures.
 - Correlation IDs with the `X-Correlation-Id` response header.
 - OpenAPI in the Development environment.
@@ -24,6 +25,7 @@ dotnet/Endpoints/        Minimal API endpoint groups
 dotnet/Services/         Stores and loan business logic
 dotnet.tests/            xUnit contract tests
 docs/                    API contract
+Captures/                Lab 4 verification screenshots
 docker-compose.yml       Local container configuration
 global.json              Preferred .NET SDK selection
 ```
@@ -145,9 +147,8 @@ docker compose down
 ## Lab documentation
 
 - [API contract](docs/api-contract.md)
+- [Lab 4 verification screenshots](Captures/)
 
 ## Lab 4 scope boundary
 
 For this phase, work and changes stay in this `.NetRepo` repository. The Jakarta/IntelliJ Lab 2 project is not to be changed or implemented; IntelliJ is used only for the cross-stack contract run if an original Lab 2 contract suite is available. The later, advanced Jakarta `ContractTest.java` (security, rollback, ownership, and later-lab scenarios) is not the Lab 4 PDF's Lab 2 bridge.
-
-This project was implemented for Lab 4 and has no Git commit/push actions as part of the README or normal local run instructions.
