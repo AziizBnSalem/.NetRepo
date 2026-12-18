@@ -61,6 +61,28 @@ public class ContractTests(WebApplicationFactory<Program> factory) : IClassFixtu
     }
 
     [Fact]
+    public async Task WhitespaceAuthorReturns400ProblemDetails()
+    {
+        var response = await _client.PostAsJsonAsync("/api/books",
+            new { title = "A book", author = " \t ", isbn = "9780375760396" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Contains("\"errors\"", await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
+    public async Task WhitespaceMemberNameReturns400ProblemDetails()
+    {
+        var response = await _client.PostAsJsonAsync("/api/members",
+            new { name = " \t ", email = "ada@campus.edu" });
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        Assert.Contains("\"errors\"", await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task UnknownIdReturns404ProblemDetails()
     {
         var response = await _client.GetAsync("/api/books/999999");
