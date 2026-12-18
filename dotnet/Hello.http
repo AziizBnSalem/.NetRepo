@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:8081
+
+### List books
+GET {{baseUrl}}/api/books
+
+### Create valid book (201)
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{"title":"The Botany of Desire","author":"Michael Pollan","isbn":"9780375760396"}
+
+### Create member (201)
+POST {{baseUrl}}/api/members
+Content-Type: application/json
+
+{"name":"Ada Lovelace","email":"ada@campus.edu"}
+
+### Borrow created book/member (201)
+# Use the IDs returned above. With a fresh in-memory service both are normally 1.
+POST {{baseUrl}}/api/loans
+Content-Type: application/json
+
+{"bookId":1,"memberId":1}
+
+### Return loan 1 (200)
+POST {{baseUrl}}/api/loans/1/return
+
+### Update book 1 (200)
+PUT {{baseUrl}}/api/books/1
+Content-Type: application/json
+
+{"title":"Updated title","author":"Michael Pollan","isbn":"9780375760396"}
+
+### Delete book 1 (204)
+DELETE {{baseUrl}}/api/books/1
+
+### List members
+GET {{baseUrl}}/api/members
+
+### Blank title (400)
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{"title":"","author":"x","isbn":"9780375760396"}
+
+### Whitespace title (400)
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{"title":"   ","author":"x","isbn":"9780375760396"}
+
+### Invalid ISBN (400)
+POST {{baseUrl}}/api/books
+Content-Type: application/json
+
+{"title":"Invalid ISBN","author":"x","isbn":"123"}
+
+### Unknown book (404 problem+json)
+GET {{baseUrl}}/api/books/999999
+
+### Unknown loan return (404 problem+json)
+POST {{baseUrl}}/api/loans/999999/return
